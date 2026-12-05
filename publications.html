@@ -37,6 +37,8 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        html { overflow-x: hidden; }
+
         body {
             font-family: 'Outfit', sans-serif;
             background: var(--bg-primary);
@@ -93,6 +95,23 @@
             transition: all 0.3s ease;
         }
         .nav-contact-btn:hover { background: var(--mint-secondary); box-shadow: 0 0 30px rgba(0, 212, 170, 0.3); }
+
+        .nav-toggle {
+            display: none; width: 42px; height: 42px;
+            background: rgba(0, 212, 170, 0.08);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 8px; cursor: pointer; padding: 0;
+            align-items: center; justify-content: center;
+            flex-direction: column; gap: 5px;
+        }
+        .nav-toggle span {
+            display: block; width: 18px; height: 2px;
+            background: var(--mint-primary); border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
         .page {
             position: relative; z-index: 1; max-width: 1000px;
@@ -186,8 +205,19 @@
         .fade-in.visible { opacity: 1; transform: translateY(0); }
 
         @media (max-width: 768px) {
-            .nav { padding: 16px 24px; }
-            .nav-links { display: none; }
+            .nav { padding: 16px 24px; flex-wrap: wrap; }
+            .nav-toggle { display: flex; }
+            .nav-links {
+                display: none; flex-basis: 100%; flex-direction: column;
+                align-items: stretch; gap: 0; margin-top: 16px;
+                background: rgba(10, 15, 20, 0.97); backdrop-filter: blur(20px);
+                border: 1px solid rgba(0, 212, 170, 0.15);
+                border-radius: 10px; padding: 8px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 14px 16px; font-size: 15px; border-bottom: 1px solid rgba(0, 212, 170, 0.08); }
+            .nav-links a:last-child { border-bottom: none; }
+            .nav-links .nav-contact-btn { text-align: center; margin-top: 8px; border-bottom: none; }
             .page { padding: 110px 24px 60px; }
             .page-title { font-size: 36px; }
             .featured { padding: 28px; }
@@ -196,6 +226,12 @@
             .footer { padding: 30px 24px; flex-direction: column; gap: 12px; text-align: center; }
         }
     </style>
+    <noscript>
+        <style>
+            /* Without JS the IntersectionObserver never runs — show everything. */
+            .fade-in { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
 </head>
 <body>
     <div class="grid-overlay"></div>
@@ -206,8 +242,16 @@
        <a href="index.html" class="nav-logo">
             <img src="Mint_Logo_Black_Cropped.png" alt="Mint Precision Analytical" style="height: 60px; width: auto;">
         </a>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="compounders.html">For Pharmacies</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#sample">Example Analysis</a>
+            <a href="index.html#approach">Approach</a>
+            <a href="index.html#focus">Focus Areas</a>
+            <a href="index.html#team">Our Team</a>
             <a href="publications.html" class="active">Publications</a>
             <a href="index.html#contact" class="nav-contact-btn">Get In Touch</a>
         </div>
@@ -281,15 +325,36 @@
     </footer>
 
     <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
+        // Mobile menu
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', String(open));
+        });
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
             });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+
+        // Reveal on scroll; if anything fails, show everything rather than a blank page.
+        const faders = document.querySelectorAll('.fade-in');
+        const revealAll = () => faders.forEach(el => el.classList.add('visible'));
+        if ('IntersectionObserver' in window) {
+            try {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                faders.forEach(el => observer.observe(el));
+            } catch (err) { revealAll(); }
+        } else { revealAll(); }
 
         const form = document.getElementById('notifyForm');
         form.addEventListener('submit', async (e) => {

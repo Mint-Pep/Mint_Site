@@ -12,20 +12,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mint Precision Analytical — Immunogenicity Risk Assessment for Peptide Manufacturing</title>
-    <meta name="description" content="Computational immunogenicity risk assessment for peptide manufacturing. Helping CDMOs and pharmaceutical manufacturers make smarter purification decisions.">
+    <meta name="description" content="Immunogenicity risk assessment of peptide impurities for 503A and 503B compounding pharmacies, API suppliers, and CDMOs.">
     <link rel="canonical" href="https://mintprecision.com/">
 
     <!-- Social sharing (Open Graph / Twitter) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mintprecision.com/">
     <meta property="og:site_name" content="Mint Precision Analytical">
-    <meta property="og:title" content="Mint Precision Analytical — Immunogenicity Risk Assessment for Peptide Manufacturing">
-    <meta property="og:description" content="Impurities are inevitable. We make them irrelevant. Physician-led immunogenicity risk analysis for peptide manufacturing.">
+    <meta property="og:title" content="Mint Precision Analytical — Immunogenicity Risk Assessment for Peptide Impurities">
+    <meta property="og:description" content="Impurities are inevitable. We make them irrelevant. Immunogenicity risk assessment of peptide impurities for compounding pharmacies, API suppliers, and CDMOs.">
     <meta property="og:image" content="https://mintprecision.com/og-card.png">
     <meta property="og:image:alt" content="Mint Precision Analytical">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mint Precision Analytical — Immunogenicity Risk Assessment for Peptide Manufacturing">
-    <meta name="twitter:description" content="Impurities are inevitable. We make them irrelevant. Physician-led immunogenicity risk analysis for peptide manufacturing.">
+    <meta name="twitter:title" content="Mint Precision Analytical — Immunogenicity Risk Assessment for Peptide Impurities">
+    <meta name="twitter:description" content="Impurities are inevitable. We make them irrelevant. Immunogenicity risk assessment of peptide impurities for compounding pharmacies, API suppliers, and CDMOs.">
     <meta name="twitter:image" content="https://mintprecision.com/og-card.png">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0f14' width='100' height='100' rx='20'/><text y='70' x='50' text-anchor='middle' font-size='60' fill='%2300d4aa'>M</text></svg>">
@@ -54,6 +54,8 @@
         html {
             scroll-behavior: smooth;
         }
+
+        html { overflow-x: hidden; }
 
         body {
             font-family: 'Outfit', sans-serif;
@@ -702,6 +704,7 @@
         }
 
         .form-group input,
+        .form-group select,
         .form-group textarea {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(0, 212, 170, 0.2);
@@ -974,6 +977,60 @@
                 gap: 16px;
             }
         }
+
+        /* ---- Audience split, hero actions, buttons ---- */
+        .hero-actions {
+            display: flex; gap: 14px; justify-content: center;
+            flex-wrap: wrap; margin-top: 30px;
+        }
+        .btn-primary, .btn-secondary {
+            display: inline-block; padding: 13px 26px; border-radius: 8px;
+            font-size: 14px; font-weight: 500; letter-spacing: 0.3px;
+            text-decoration: none; cursor: pointer;
+            transition: background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+        }
+        .btn-primary { background: var(--mint-primary); color: var(--bg-primary); border: 1px solid var(--mint-primary); }
+        .btn-primary:hover { background: var(--mint-secondary); border-color: var(--mint-secondary); box-shadow: 0 0 30px rgba(0, 212, 170, 0.3); }
+        .btn-secondary { background: rgba(0, 212, 170, 0.08); color: var(--mint-primary); border: 1px solid rgba(0, 212, 170, 0.3); }
+        .btn-secondary:hover { background: rgba(0, 212, 170, 0.16); }
+
+        .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .audience-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 212, 170, 0.15);
+            border-radius: 12px; padding: 36px;
+            position: relative; overflow: hidden;
+        }
+        .audience-card.primary {
+            border-color: rgba(0, 212, 170, 0.45);
+            background: rgba(0, 212, 170, 0.05);
+        }
+        .audience-card.primary::before {
+            content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 3px;
+            background: linear-gradient(180deg, var(--mint-primary), var(--mint-dark));
+        }
+        .audience-eyebrow {
+            font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--mint-primary); margin-bottom: 10px; font-weight: 500;
+        }
+        .audience-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 24px;
+            font-weight: 500; margin-bottom: 12px; color: var(--text-primary);
+        }
+        .audience-card p {
+            font-size: 14px; font-weight: 300; color: var(--text-secondary);
+            line-height: 1.7; margin-bottom: 18px;
+        }
+        .audience-link { font-size: 13px; font-weight: 500; color: var(--mint-primary); text-decoration: none; letter-spacing: 0.5px; }
+        .audience-link:hover { color: var(--mint-secondary); }
+
+        .peptide-residues { font-size: 11px; color: var(--text-muted); margin-left: 6px; }
+
+        @media (max-width: 768px) {
+            .audience-grid { grid-template-columns: 1fr; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .btn-primary, .btn-secondary { text-align: center; }
+        }
     </style>
     <noscript>
         <style>
@@ -993,8 +1050,9 @@
             <span></span><span></span><span></span>
         </button>
         <div class="nav-links" id="navLinks">
+            <a href="compounders.html">For Pharmacies</a>
             <a href="#services">Services</a>
-            <a href="#sample">Sample Output</a>
+            <a href="#sample">Example Analysis</a>
             <a href="#approach">Approach</a>
             <a href="#focus">Focus Areas</a>
             <a href="#team">Our Team</a>
@@ -1017,8 +1075,12 @@
                 <div class="divider"></div>
                 <p class="hero-subtitle" style="text-align: center; max-width: 100%;">
                     <em style="display: block; font-size: 18px; margin-bottom: 16px;">Impurities are inevitable. We make them irrelevant.</em>
-                    Immunogenicity risk analysis for peptide manufacturing.
+                    Immunogenicity risk analysis for synthetic peptides, from source to vial.
                 </p>
+                <div class="hero-actions">
+                    <a href="compounders.html" class="btn-primary">For compounding pharmacies</a>
+                    <a href="#services" class="btn-secondary">For CDMOs and API suppliers</a>
+                </div>
             </div>
 
             <div class="molecule-section">
@@ -1052,8 +1114,28 @@
         </div>
     </section>
 
+    <!-- AUDIENCE SPLIT -->
+    <section class="section" id="audiences" style="padding-top: 60px;">
+        <div class="section-inner">
+            <div class="audience-grid fade-in">
+                <div class="audience-card primary">
+                    <div class="audience-eyebrow">503A &amp; 503B Pharmacies</div>
+                    <h3>Know which impurities matter</h3>
+                    <p>Your certificate of analysis reports how much impurity is present. We assess which of those impurities are predicted to introduce new immune-visible sequences, and give you a documented risk assessment for your quality file.</p>
+                    <a href="compounders.html" class="audience-link">For compounding pharmacies &rarr;</a>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-eyebrow">API Suppliers &amp; CDMOs</div>
+                    <h3>Build the risk out of the process</h3>
+                    <p>Impurity risk assessment for your own product, plus consulting on synthesis, purification, and storage choices that reduce immunogenically concerning impurities before they reach a customer.</p>
+                    <a href="#services" class="audience-link">For CDMOs and API suppliers &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- SERVICES -->
-    <section class="section" id="services">
+    <section class="section" id="services" style="border-top: 1px solid rgba(0, 212, 170, 0.06);">
         <div class="section-inner">
             <div class="fade-in">
                 <div class="section-label" style="font-size: 14px; letter-spacing: 4px;">What We Do</div>
@@ -1063,12 +1145,35 @@
                 <div class="card fade-in">
                     <div class="card-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                            <line x1="7" y1="7" x2="7.01" y2="7"/>
                         </svg>
                     </div>
-                    <h3 class="card-heading">Process Guidance & Optimization</h3>
-                    <p class="card-desc">Consulting engagements that help CDMOs optimize synthesis, purification, and storage processes to minimize immunogenically concerning impurities. Data-driven process selection beyond traditional purity metrics.</p>
-                    <div class="card-tag">CDMO Optimization</div>
+                    <h3 class="card-heading">Source Qualification</h3>
+                    <p class="card-desc">One-time impurity characterization and risk scoring for each API source you buy from. Establishes a documented baseline risk profile for that source, so later batches have something to be compared against.</p>
+                    <div class="card-tag">Pharmacies</div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="card-heading">Per-Batch Screening</h3>
+                    <p class="card-desc">Recurring review of each incoming batch against its source profile, flagging impurities that are new or drifting relative to the baseline. Tracks consistency across production batches and stability time points.</p>
+                    <div class="card-tag">Pharmacies</div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3 class="card-heading">Supplier Comparison</h3>
+                    <p class="card-desc">Side-by-side impurity risk profiles for competing API sources, scored on the same basis. Supports supplier qualification decisions with documented reasoning rather than purity percentage alone.</p>
+                    <div class="card-tag">Pharmacies</div>
                 </div>
                 <div class="card fade-in">
                     <div class="card-icon">
@@ -1080,7 +1185,7 @@
                     </div>
                     <h3 class="card-heading">Sensitivity Mapping</h3>
                     <p class="card-desc">Per-residue immunogenicity analysis of any peptide sequence. Identifies which positions tolerate manufacturing impurities and which are immunogenicity hotspots.</p>
-                    <div class="card-tag">Predictive Analysis</div>
+                    <div class="card-tag">Pharmacies &amp; CDMOs</div>
                 </div>
                 <div class="card fade-in">
                     <div class="card-icon">
@@ -1089,19 +1194,19 @@
                             <polyline points="22 4 12 14.01 9 11.01"/>
                         </svg>
                     </div>
-                    <h3 class="card-heading">Impurity Risk Certification</h3>
-                    <p class="card-desc">Formal immunogenicity risk assessment reports documenting batch-level impurity screening. Designed to accompany optimized manufacturing processes, providing CDMOs and their downstream clients with audit-ready quality evidence.</p>
-                    <div class="card-tag">Certification Reports</div>
+                    <h3 class="card-heading">Impurity Risk Assessment Reports</h3>
+                    <p class="card-desc">Formal immunogenicity risk assessment reports documenting batch-level impurity screening, written to sit in a quality file. Each impurity carries a risk tier with documented rationale and the alleles involved.</p>
+                    <div class="card-tag">Pharmacies &amp; CDMOs</div>
                 </div>
                 <div class="card fade-in">
                     <div class="card-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
                         </svg>
                     </div>
-                    <h3 class="card-heading">Ongoing Monitoring</h3>
-                    <p class="card-desc">Recurring immunogenicity risk assessment across production batches and stability time points. Track process consistency, detect drift, and maintain documented quality evidence over time.</p>
-                    <div class="card-tag">Batch Monitoring</div>
+                    <h3 class="card-heading">Process Guidance &amp; Optimization</h3>
+                    <p class="card-desc">Consulting engagements that help CDMOs optimize synthesis, purification, and storage processes to minimize immunogenically concerning impurities. Data-driven process selection beyond traditional purity metrics.</p>
+                    <div class="card-tag">CDMOs / API Suppliers</div>
                 </div>
             </div>
         </div>
@@ -1185,34 +1290,38 @@
             <div class="fade-in">
                 <div class="section-label">Our Approach</div>
                 <h2 class="section-title">The Mint_IRI <span>Platform</span></h2>
+                <p style="font-size: 14px; font-weight: 300; color: var(--text-secondary); line-height: 1.7; max-width: 680px; margin-bottom: 36px;">
+                    The path below is written for compounding pharmacies working from a certificate of analysis.
+                    CDMOs and API suppliers who already hold characterized impurity data skip steps 1 and 2 and supply that data directly.
+                </p>
             </div>
             <div class="approach-steps">
                 <div class="step fade-in">
                     <div class="step-number">1</div>
                     <div class="step-content">
-                        <h3>You Provide Impurity Data</h3>
-                        <p>Your existing impurity and analytical data is all we need. No new assays, no additional sample prep, just the batch data you already generate.</p>
+                        <h3>You Send Your CoA and Source Details</h3>
+                        <p>Your certificate of analysis plus the API source and lot details. For most pharmacies that is everything already on file &mdash; no new assays on your side.</p>
                     </div>
                 </div>
                 <div class="step fade-in">
                     <div class="step-number">2</div>
                     <div class="step-content">
-                        <h3>We Perform Computational Risk Analysis</h3>
-                        <p>The Mint Impurity Risk Index performs in silico immunogenicity analysis using multiple peer-reviewed tools recommended by the Immune Epitope Database.</p>
+                        <h3>We Arrange Characterization If Needed</h3>
+                        <p>If the impurities in your material are named but not characterized, we arrange LC-MS characterization through partner laboratories before any scoring begins.</p>
                     </div>
                 </div>
                 <div class="step fade-in">
                     <div class="step-number">3</div>
                     <div class="step-content">
-                        <h3>We Deliver Actionable Risk Classification</h3>
-                        <p>Each impurity receives a standardized risk classification with documented rationale including affected alleles and actionable risk context.</p>
+                        <h3>We Score the Impurities</h3>
+                        <p>The Mint Impurity Risk Index performs in silico immunogenicity analysis using multiple peer-reviewed tools recommended by the Immune Epitope Database.</p>
                     </div>
                 </div>
                 <div class="step fade-in">
                     <div class="step-number">4</div>
                     <div class="step-content">
-                        <h3>You Receive Decision-Ready Reports</h3>
-                        <p>Formal risk assessment reports suitable for quality files, regulatory inspection, and process optimization decisions. All intermediate data retained for audit purposes.</p>
+                        <h3>You Receive a Risk Assessment Report</h3>
+                        <p>Each impurity receives a risk tier with documented rationale, including the alleles involved. Written for your quality file and for supplier qualification decisions, with intermediate data retained for audit.</p>
                     </div>
                 </div>
             </div>
@@ -1247,23 +1356,17 @@
                     <div class="peptide-name">Retatrutide</div>
                     <div class="peptide-class">GLP-1/GIP/Glucagon Triple Agonist</div>
                 </div>
-                <div class="peptide-card fade-in">
-                    <div class="peptide-name">& More</div>
-                    <div class="peptide-class">Synthetic Peptides Under 60 AA</div>
-                </div>
             </div>
 
             <div style="margin-top: 48px; padding-top: 36px; border-top: 1px solid rgba(0, 212, 170, 0.08);">
 <div style="font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(0, 245, 196, 1); margin-bottom: 8px;">Supported Molecules</div>
-                <p style="font-size: 13px; color: rgba(255,255,255,0.4); font-weight: 300; margin-bottom: 20px;">As regulatory oversight of compounded peptides evolves, Mint_IRI extends immunogenicity screening across the broader peptide landscape.</p>                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">BPC-157</span>
-                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">LL-37</span>
-                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">Thymosin-alpha 1</span>
-                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">CJC-1295</span>
-                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">AOD-9604</span>
-                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">MOTS-C</span>
-                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">PEG-MGF</span>
-                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">TB-500</span>
+                <p style="font-size: 13px; color: rgba(255,255,255,0.4); font-weight: 300; margin-bottom: 20px;">The six peptide bulk drug substances named in Appendix A of the HHS interim enforcement policy for 503A compounding. Mint_IRI screens impurities in each.</p>                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">KPV<span class="peptide-residues">3 AA</span></span>
+                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">Epitalon<span class="peptide-residues">4 AA</span></span>
+                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">Semax<span class="peptide-residues">7 AA</span></span>
+                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">TB-500<span class="peptide-residues">7 AA</span></span>
+                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">BPC-157<span class="peptide-residues">15 AA</span></span>
+                    <span style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,170,0.12); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: rgba(255,255,255,0.6);">MOTS-c<span class="peptide-residues">16 AA</span></span>
                 </div>
             </div>
         </div>
@@ -1304,11 +1407,15 @@
                 <div class="section-label" style="text-align: center;">Get In Touch</div>
                 <h2 class="section-title" style="text-align: center; margin-bottom: 16px;">Start the <span>Conversation</span></h2>
                 <p style="text-align: center; font-size: 15px; color: var(--text-secondary); font-weight: 300; line-height: 1.7;">
-                    Interested in immunogenicity risk assessment for your peptide manufacturing process? We'd like to hear from you.
+                    Whether you are qualifying an API source for a compounding pharmacy or optimizing a manufacturing process, we&rsquo;d like to hear from you.
                 </p>
+                <div class="hero-actions" style="margin-top: 24px; margin-bottom: 8px;">
+                    <a href="#contact" class="btn-secondary js-prefill" data-prefill="Please send a sample Impurity Risk Assessment report.">Request a sample report</a>
+                </div>
             </div>
 
             <form class="contact-form fade-in" id="contactForm" action="https://formspree.io/f/xreaywdl" method="POST">
+                <input type="hidden" name="form_type" value="homepage_inquiry">
                 <div class="form-row">
                     <div class="form-group">
                         <label for="name">Name</label>
@@ -1319,9 +1426,36 @@
                         <input type="text" id="company" name="company" placeholder="Organization">
                     </div>
                 </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <input type="text" id="role" name="role" placeholder="e.g. Pharmacist-in-charge, QA lead">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="org_type">Organization type</label>
+                        <select id="org_type" name="org_type">
+                            <option value="">Select one</option>
+                            <option value="503A">503A compounding pharmacy</option>
+                            <option value="503B">503B outsourcing facility</option>
+                            <option value="API supplier">API supplier</option>
+                            <option value="CDMO">CDMO</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="peptides">Peptides of interest</label>
+                        <input type="text" id="peptides" name="peptides" placeholder="e.g. semaglutide, BPC-157">
+                    </div>
+                </div>
                 <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                    <label for="api_sources">API sources used <span style="color: var(--text-muted); font-weight: 300;">(optional)</span></label>
+                    <input type="text" id="api_sources" name="api_sources" placeholder="Supplier names, if you would like them assessed">
                 </div>
                 <div class="form-group">
                     <label for="message">Message</label>
@@ -1440,6 +1574,14 @@
         }
 
         // Form handling
+        // "Request a sample report" buttons prefill the message box
+        document.querySelectorAll('.js-prefill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const box = document.getElementById('message');
+                if (box && !box.value.trim()) box.value = btn.dataset.prefill || '';
+            });
+        });
+
         const form = document.getElementById('contactForm');
         const formError = document.getElementById('formError');
         form.addEventListener('submit', async (e) => {
